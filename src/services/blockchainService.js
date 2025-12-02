@@ -2,10 +2,10 @@ import { ethers } from 'ethers';
 import './ipfsService';
 
 const CONTRACT_ADDRESSES = {
-  ticketNFT: "0x6FC37a1A963236180320E64345acA43c15bCa4fE",
-  eventManager: "0x4BCc35dEE4d4c046c5420B0D7bd74FF908C230a2", 
-  marketplace: "0x00bca209e8F90E408D1dC316351C4A0c056F628D",
-  exchange: "0x778B5204Cb6FDBC03d9e2FAd54F946A4B7512C2C"
+ticketNFT: "0x822f2B6A875553bdaa464B27034795d8653663dc",
+  eventManager: "0xD4d4BD1754F200625CFb8668692f051243952723", 
+  marketplace: "0x5188F6E7042FB6414842A833a9FD52A4AB521c50",
+  exchange: "0x5188F6E7042FB6414842A833a9FD52A4AB521c50"
 };
 
 // Import des ABI
@@ -157,7 +157,7 @@ class BlockchainService {
     }
   }
 
-  // ✅ FONCTION ACHAT AMÉLIORÉE
+  //  FONCTION ACHAT 
   async buyTicket(eventId, categoryIdx, priceWei) {
     try {
       console.log('🔍 DEBUG ACHAT - Début');
@@ -244,76 +244,6 @@ class BlockchainService {
     }
   }
 
-  // === FONCTIONS DE LECTURE ÉVÉNEMENTS CORRIGÉES ===
-  // async getEventDetails(eventId) {
-  //   try {
-  //     const event = await this.contracts.eventManager.getEventBasics(eventId);
-      
-  //     console.log('🔍 DEBUG Event brut pour ID', eventId, ':', event);
-      
-  //     let ipfsMetadata = null;
-  //     const ipfsCID = event[1];
-      
-  //     console.log('📁 CID IPFS pour event', eventId, ':', ipfsCID);
-      
-  //     // 🔥 CORRECTION: Meilleure gestion IPFS
-  //     if (ipfsCID && ipfsCID.length > 0 && ipfsCID !== '' && !ipfsCID.startsWith('ipfs://')) {
-  //       try {
-  //         const gatewayUrl = `http://127.0.0.1:8080/ipfs/${ipfsCID}`;
-  //         console.log('🌐 Tentative de chargement IPFS:', gatewayUrl);
-          
-  //         const response = await fetch(gatewayUrl);
-  //         if (response.ok) {
-  //           const rawData = await response.json();
-  //           ipfsMetadata = {
-  //             cid: ipfsCID,
-  //             gatewayUrl: gatewayUrl,
-  //             rawData: rawData
-  //           };
-  //           console.log('✅ Métadonnées IPFS chargées pour event', eventId);
-  //         } else {
-  //           console.warn('⚠️ IPFS non accessible - HTTP:', response.status);
-  //         }
-  //       } catch (ipfsError) {
-  //         console.warn('❌ Erreur chargement IPFS:', ipfsError.message);
-  //       }
-  //     } else {
-  //       console.warn('⚠️ CID IPFS invalide ou manquant:', ipfsCID);
-  //     }
-
-  //     // 🔥 CORRECTION: Gestion d'erreur améliorée pour les catégories
-  //     let categories = [];
-  //     try {
-  //       categories = await this.getEventCategories(eventId);
-  //     } catch (categoryError) {
-  //       console.warn('⚠️ Erreur catégories pour event', eventId, ':', categoryError.message);
-  //     }
-
-  //     const totalTickets = await this.getTotalTickets(eventId);
-  //     const availableTickets = await this.getAvailableTickets(eventId);
-      
-  //     return {
-  //       eventId: eventId,
-  //       title: event[0],
-  //       ipfsMetadata: ipfsMetadata,
-  //       location: event[2],
-  //       date: new Date(Number(event[3]) * 1000),
-  //       organizer: event[4],
-  //       royaltyBps: Number(event[5]),
-  //       maxResalePriceWei: event[6],
-  //       resaleAllowed: event[7],
-  //       categoryCount: Number(event[8]),
-  //       categories: categories,
-  //       totalTickets: Number(totalTickets),
-  //       availableTickets: Number(availableTickets),
-  //       exists: true
-  //     };
-  //   } catch (error) {
-  //     console.error('❌ Erreur détails événement pour ID', eventId, ':', error);
-  //     return { exists: false };
-  //   }
-  // }
-
   async getEventCategories(eventId) {
     try {
       const event = await this.contracts.eventManager.getEventBasics(eventId);
@@ -321,7 +251,7 @@ class BlockchainService {
       
       console.log(`🔍 Event ${eventId} a ${categoryCount} catégories`);
       
-      // 🔥 CORRECTION: Vérification robuste
+      //  Vérification 
       if (categoryCount === 0 || isNaN(categoryCount) || categoryCount > 50) {
         console.log('ℹ️ Aucune catégorie ou nombre invalide pour event', eventId);
         return [];
@@ -379,7 +309,6 @@ class BlockchainService {
     }
   }
 
-  // 🔥 CORRECTION: Fonctions getEvents améliorées
   async getEvents(filter = 'all') {
     try {
       let events = [];

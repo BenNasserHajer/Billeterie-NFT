@@ -41,13 +41,13 @@ const MyEvents = () => {
     categories: [{ name: 'Standard', price: '0.01', quantity: '100' }]
   });
 
-  // 🔥 NOUVELLE FONCTION : Vérifier si l'événement est passé
+  //  si l'événement est passé
   const isEventPassed = (eventDate) => {
     if (!eventDate) return true;
     return new Date(eventDate) < new Date();
   };
 
-  // 🔥 NOUVELLE FONCTION : Vérifier si l'événement est bientôt (dans les 7 jours)
+  // Vérifier si l'événement est bientôt (dans les 7 jours)
   const isEventSoon = (eventDate) => {
     if (!eventDate) return false;
     const eventTime = new Date(eventDate).getTime();
@@ -56,7 +56,7 @@ const MyEvents = () => {
     return eventTime > now && eventTime <= now + sevenDays;
   };
 
-  // 🔥 NOUVELLE FONCTION : Obtenir le statut de l'événement
+  //  Obtenir le statut de l'événement
   const getEventStatus = (event) => {
     if (isEventPassed(event.date)) {
       return {
@@ -86,6 +86,18 @@ const MyEvents = () => {
 
   useEffect(() => {
     checkConnection();
+     setEventForm({
+          title: '',
+          description: '',
+          imageFile: null,
+          imagePreview: '',
+          location: '',
+          date: '',
+          royaltyBps: '500',
+          maxResalePrice: '0.1',
+          resaleAllowed: true,
+          categories: [{ name: 'Standard', price: '0.01', quantity: '100' }]
+        })
   }, []);
 
   const checkConnection = async () => {
@@ -218,7 +230,7 @@ const MyEvents = () => {
         throw new Error(`Échec IPFS: ${ipfsResult.error}`);
       }
 
-      console.log('✅ IPFS terminé, CID metadata:', ipfsResult.metadataCID);
+      console.log(' IPFS terminé, CID metadata:', ipfsResult.metadataCID);
 
       const result = await blockchainService.createEvent({
         title: eventForm.title,
@@ -345,10 +357,6 @@ const MyEvents = () => {
     }));
   };
 
-  const handleSignOut = () => {
-    console.log("Sign out clicked");
-  };
-
   // EventCard Component intégré - STYLE MODIFIÉ
   const EventCard = ({ event, onOpenDialog }) => {
     const [imgError, setImgError] = useState(false);
@@ -438,6 +446,17 @@ const MyEvents = () => {
     const [selectedCategory, setSelectedCategory] = useState(null);
     const isPassed = event ? isEventPassed(event.date) : false;
     const eventStatus = event ? getEventStatus(event) : null;
+
+     // AJOUTEZ CE LOG POUR DÉBOGUER
+  useEffect(() => {
+    if (event) {
+      console.log('Détails', {
+        titre: event.title,
+        royaltiesBps: event.royaltyBps,
+        royaltiesPourcentage: event.royaltyBps ? (event.royaltyBps / 100) : 'N/A'
+      });
+    }
+  }, [event]);
 
     if (!isOpen || !event) return null;
 
@@ -540,7 +559,7 @@ const MyEvents = () => {
                 Royalties
               </h3>
               <p className="text-gray-600 leading-relaxed text-sm">
-                {(event.royaltyBps / 100).toFixed(1)}%
+    {'0'}%
               </p>
             </div>
 
@@ -1001,7 +1020,7 @@ const MyEvents = () => {
                   className="w-full bg-gradient-to-r from-purple-600 to-blue-500 text-white py-4 rounded-xl hover:shadow-lg hover:shadow-purple-500/50 transition-all duration-300 font-semibold text-lg disabled:opacity-50 disabled:cursor-not-allowed"
                   disabled={loading}
                 >
-                  {loading ? '🔄 Création...' : 'Créer l\'événement'}
+                  {loading ? ' Création...' : 'Créer l\'événement'}
                 </button>
               </div>
             </form>

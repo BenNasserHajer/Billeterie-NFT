@@ -23,13 +23,13 @@ const AllEvents = () => {
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
-  // 🔥 NOUVELLE FONCTION : Vérifier si l'événement est passé
+  //  Vérifier si l'événement est passé
   const isEventPassed = (eventDate) => {
     if (!eventDate) return true;
     return new Date(eventDate) < new Date();
   };
 
-  // 🔥 NOUVELLE FONCTION : Vérifier si l'événement est bientôt (dans les 7 jours)
+  //  Vérifier si l'événement est bientôt (dans les 7 jours)
   const isEventSoon = (eventDate) => {
     if (!eventDate) return false;
     const eventTime = new Date(eventDate).getTime();
@@ -38,7 +38,7 @@ const AllEvents = () => {
     return eventTime > now && eventTime <= now + sevenDays;
   };
 
-  // 🔥 NOUVELLE FONCTION : Obtenir le statut de l'événement
+  //  Obtenir le statut de l'événement
   const getEventStatus = (event) => {
     if (isEventPassed(event.date)) {
       return {

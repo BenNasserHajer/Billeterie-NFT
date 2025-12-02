@@ -6,7 +6,7 @@ class IPFSService {
 
   async testConnection() {
     try {
-      console.log('🔍 Test connexion IPFS...');
+      console.log(' Test connexion IPFS...');
       const response = await fetch(`${this.apiUrl}/id`, {
         method: 'POST',
         headers: {
@@ -14,7 +14,7 @@ class IPFSService {
         }
       });
       
-      console.log('📊 Statut réponse:', response.status);
+      console.log('Statut réponse:', response.status);
       
       if (response.ok) {
         const data = await response.json();

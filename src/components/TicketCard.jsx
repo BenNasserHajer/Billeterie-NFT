@@ -13,7 +13,7 @@ export default function TicketCard({
   onTransfer,
   onViewDetails
 }) {
-  // ✅ CORRECTION : Convertir la date en string de manière sécurisée
+  // Convertir la date en string de manière sécurisée
   const formatDate = (dateInput) => {
     if (!dateInput) return 'Date inconnue';
     
@@ -36,7 +36,7 @@ export default function TicketCard({
   const formattedDate = formatDate(date);
   const isExpired = new Date(date) < new Date();
   
-  // ✅ CORRECTION : Gérer le statut "utilisé" et "en vente"
+  //  Gérer le statut "utilisé" et "en vente"
   const getStatusBadge = () => {
     if (status === "utilisé") {
       return <span className="text-red-600 font-bold text-m">• Utilisé</span>;
@@ -87,14 +87,14 @@ export default function TicketCard({
           className="w-full h-full object-cover group-hover:scale-110 transition duration-300"
         />
 
-        {/* ✅ CORRECTION : Prix - Afficher seulement si le ticket est en vente */}
+        {/*  Prix - Afficher seulement si le ticket est en vente */}
         {status === "en vente" && price && (
           <div className="absolute bottom-2 left-2 bg-white/90 px-3 py-1 rounded-lg text-sm font-bold text-purple-600">
             {price} ETH
           </div>
         )}
 
-        {/* ✅ CORRECTION : Badge pour tickets expirés OU utilisés */}
+        {/*  Badge pour tickets expirés OU utilisés */}
         {(isExpired || status === "utilisé") && (
           <div className="absolute top-2 right-2 bg-red-600 text-white px-3 py-1 rounded-lg text-xs font-bold flex items-center space-x-1">
             <AlertTriangle className="w-3 h-3" />
@@ -102,7 +102,7 @@ export default function TicketCard({
           </div>
         )}
 
-        {/* ✅ CORRECTION : Badge pour tickets en vente */}
+        {/*  Badge pour tickets en vente */}
         {status === "en vente" && !isExpired && (
           <div className="absolute top-2 right-2 bg-red-600 text-white px-3 py-2 rounded-lg text-s font-bold">
             🏷️ En vente
@@ -115,7 +115,7 @@ export default function TicketCard({
         <div className="text-lg font-bold">{name}</div>
         <div className="text-sm text-gray-600">{eventName}</div>
 
-        {/* ✅ CORRECTION : Utiliser la date formatée */}
+        {/*  Utiliser la date formatée */}
         <div className="flex items-center space-x-2 text-sm text-gray-500 mt-2">
           <Calendar className="w-4 h-4" />
           <span>{formattedDate}</span>
@@ -137,7 +137,7 @@ export default function TicketCard({
           {type === "vip" ? "⭐ VIP" : "🎫 STANDARD"}
         </div>
 
-        {/* ✅ CORRECTION : État avec nouvelle fonction */}
+        {/*  État avec nouvelle fonction */}
         <div className="mt-2">
           {getStatusBadge()}
         </div>
