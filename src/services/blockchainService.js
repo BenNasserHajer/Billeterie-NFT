@@ -2,17 +2,15 @@ import { ethers } from 'ethers';
 import './ipfsService';
 
 const CONTRACT_ADDRESSES = {
-ticketNFT: "0x822f2B6A875553bdaa464B27034795d8653663dc",
-  eventManager: "0xD4d4BD1754F200625CFb8668692f051243952723", 
-  marketplace: "0x5188F6E7042FB6414842A833a9FD52A4AB521c50",
-  exchange: "0x5188F6E7042FB6414842A833a9FD52A4AB521c50"
+ticketNFT: "adress1",
+  eventManager: "adress2", 
+  marketplace: "adress3",
 };
 
 // Import des ABI
 import TicketNFTABI from '../contracts/TicketNFT.json';
 import EventManagerABI from '../contracts/EventManager.json';
 import MarketplaceABI from '../contracts/Marketplace.json';
-import ExchangeABI from '../contracts/Exchange.json';
 
 class BlockchainService {
   constructor() {
@@ -69,11 +67,6 @@ class BlockchainService {
         this.signer
       );
 
-      this.contracts.exchange = new ethers.Contract(
-        CONTRACT_ADDRESSES.exchange,
-        ExchangeABI.abi,
-        this.signer
-      );
 
       await Promise.all([
         this.contracts.ticketNFT.name(),
