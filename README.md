@@ -1,17 +1,62 @@
-# React + Vite
+# 🎟️ Billetterie NFT
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Application de **billetterie basée sur les NFT**, utilisant **MetaMask** pour la connexion, **Ganache** comme blockchain locale et **IPFS** pour le stockage décentralisé.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Fonctionnalités
 
-## React Compiler
+* Connexion via MetaMask
+* Création d’événements
+* Mint de billets sous forme de NFT
+* Achat et transfert de billets
+* Vérification des billets (ownership blockchain)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🛠️ Technologies
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* **Frontend** : React , Ethers.js
+* **Blockchain** : Solidity, Ganache (local)
+* **Wallet** : MetaMask
+* **Stockage décentralisé** : IPFS (métadonnées & images des billets)
 
+---
+
+## ⚙️ Configuration rapide
+
+1. Lancer Ganache
+2. Ajouter le réseau Ganache dans MetaMask
+3. Installer les dépendances et lancer l'app
+
+```bash
+git clone https://github.com/BenNasserHajer/Billeterie-NFT.git
+npm install
+npm run dev
+```
+
+---
+
+## 🖼️ Aperçu de l’application
+
+<div style="display:flex; flex-wrap:wrap; gap:10px;">
+  <img width="500" src="https://github.com/user-attachments/assets/68ea3f4f-4951-4020-94da-6b2ef091460c" />
+  <img width="500" src="https://github.com/user-attachments/assets/b372a613-6ca7-4cf3-ace4-c37feb7bd24c" />
+</div>
+<div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;">
+  <img width="500" src="https://github.com/user-attachments/assets/854fde53-f32a-4123-aea0-6b25a4101a06" />
+</div>
+<div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;">
+
+  <img width="500"  alt="CREER EVENT4" src="https://github.com/user-attachments/assets/0a09f039-477f-4722-b68e-91bd9a49e6a2" />
+
+  <img width="500" src="https://github.com/user-attachments/assets/71b252ec-6129-41d6-87cf-1475d3c7742f" />
+
+</div>
+<div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;">
+   <img width="500" src="https://github.com/user-attachments/assets/8e11b8b6-c291-440c-9345-9974a5915393" />
+  <img width="500" src="https://github.com/user-attachments/assets/dae38319-ca96-47f9-a95f-3509780c99e7" />
+</div>
+<div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;">
+<img width="500"  alt="marketplace" src="https://github.com/user-attachments/assets/271b9362-5d82-48e3-bf3c-272c66e83d6c" />
+</div>
